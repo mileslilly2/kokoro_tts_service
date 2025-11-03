@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kokoro-tts-service
+    env: python
+    plan: starter   # CPU-only plan (~$7/month)
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python server_tts.py"
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    autoDeploy: true
